@@ -430,6 +430,39 @@
     .chip-4 { top: -4%; left: -4%; animation-delay: 0.8s; background: var(--navy); color: var(--lemon); box-shadow: 3px 3px 0 var(--lemon); }
     @keyframes float-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
 
+    /* MARKETING BLOCKS: small floating cards under the headshot */
+    .hero-side { display: flex; flex-direction: column; align-items: center; gap: 46px; min-width: 0; }
+    .mkt-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 396px; }
+    .mkt-block {
+      display: flex; flex-direction: column;
+      background: var(--surface);
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      box-shadow: 3px 3px 0 var(--navy);
+      overflow: hidden;
+      color: var(--navy);
+      text-align: left;
+      text-decoration: none;
+      animation: float-bob 4.5s ease-in-out infinite;
+      transition: box-shadow 0.2s, background 0.2s;
+    }
+    .mkt-block:nth-child(2) { animation-delay: 1.4s; }
+    .mkt-block:nth-child(3) { animation-delay: 0.7s; }
+    a.mkt-block:hover, a.mkt-block:focus-visible { background: var(--lemon); box-shadow: 5px 5px 0 var(--navy); animation-play-state: paused; }
+    .mkt-thumb {
+      position: relative; height: 74px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--ice);
+      border-bottom: 2px solid var(--navy);
+      font-family: var(--pixel); font-size: 0.62rem; color: var(--navy);
+    }
+    .mkt-block:nth-child(2) .mkt-thumb { background: var(--lemon); }
+    .mkt-block:nth-child(3) .mkt-thumb { background: var(--navy); color: var(--lemon); }
+    .mkt-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mkt-info { padding: 8px 9px 9px; display: flex; flex-direction: column; gap: 3px; }
+    .mkt-name { font-family: var(--display); font-weight: 700; font-size: 0.92rem; line-height: 1.1; }
+    .mkt-role { font-family: var(--mono); font-weight: 700; font-size: 0.66rem; color: var(--text-mid); }
+
     /* TICKER */
     .ticker-wrap {
       position: relative;
@@ -701,7 +734,7 @@
       nav { padding: 0 20px; }
       .nav-links { gap: 16px; }
       #hero { grid-template-columns: 1fr; text-align: center; padding-top: 156px; min-height: unset; }
-      .hero-image-wrap { order: -1; margin-bottom: 10px; }
+      .hero-side { order: -1; gap: 34px; margin-bottom: 10px; }
       .hero-cta-row { justify-content: center; }
       .hero-desc { margin: 0 auto; }
       .eyebrow { align-self: center; }
@@ -789,7 +822,7 @@
         <div class="about-bio-card spot-card">
           <p>Born and raised in the Smoky Mountains of North Carolina, I grew up surrounded by nature: hiking trails, mountain air, and a deeply curious mind that loved strategy games and competition. Basketball courts and gaming sessions shaped how I think: quickly, collaboratively, and with an eye for what moves the needle.</p>
           <p>Now at NYU Stern's Business, Technology &amp; Entrepreneurship program, I've turned that competitive spirit into hands-on experience, serving as an <strong>Event Coordinator for NYU's Product Management Club</strong>, where I've helped run app-framework pitch sessions, competitive-analysis workshops, and user-research programming for students exploring product careers, myself included.</p>
-          <p>When I'm not organizing events, you'll find me co-leading orientation seminars for incoming Stern students, competing as a <strong>Duelist Starter on NYU Violet Rangers Valorant eSports</strong>, or out with a camera chasing a nature photo!</p>
+          <p>When I'm not organizing events, you'll find me co-leading orientation seminars for incoming Stern students, competing as a <strong>Duelist Starter on NYU Violet Rangers Valorant eSports</strong>, or out with a camera chasing a nature photo! I'm also interested in <strong>marketing</strong>, with work across Miyagi Labs, Axal/Dub, and Xing Fu Tang.</p>
           <div class="interest-row">
             <span class="tag">#basketball</span>
             <span class="tag">#nature_photography</span>
@@ -808,6 +841,7 @@
         </div>
       </div>
 
+      <div class="hero-side">
       <div class="hero-image-wrap fade-up" style="animation-delay:0.15s">
         <div class="hero-img-frame">
           <img src="images/headshot.jpg" width="810" height="806" decoding="async" alt="Eden Chen smiling in a professional headshot photo" />
@@ -816,6 +850,23 @@
         <span class="chip-float chip-2">&gt; valorant: top 0.01%</span>
         <span class="chip-float chip-3">&gt; nc / fuzhou</span>
         <span class="chip-float chip-4">&gt; nyu stern</span>
+      </div>
+
+      <!-- Marketing blocks. Each image appears once its file is added to /images; until then the initials show. -->
+      <div class="mkt-row fade-up">
+        <div class="mkt-block">
+          <span class="mkt-thumb"><span aria-hidden="true">ML</span><img src="images/marketing-miyagi.jpg" alt="" onerror="this.remove()" /></span>
+          <span class="mkt-info"><span class="mkt-name">Miyagi Labs</span><span class="mkt-role">marketing</span></span>
+        </div>
+        <div class="mkt-block">
+          <span class="mkt-thumb"><span aria-hidden="true">A/D</span><img src="images/marketing-axal-dub.jpg" alt="" onerror="this.remove()" /></span>
+          <span class="mkt-info"><span class="mkt-name">Axal/Dub</span><span class="mkt-role">marketing</span></span>
+        </div>
+        <a class="mkt-block" href="https://www.instagram.com/p/Dhik7R8Mk-H/?utm_source=ig_web_copy_link&amp;avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener" aria-label="Xing Fu Tang marketing, view on Instagram">
+          <span class="mkt-thumb"><span aria-hidden="true">XFT</span><img src="images/marketing-xft.jpg" alt="" onerror="this.remove()" /></span>
+          <span class="mkt-info"><span class="mkt-name">Xing Fu Tang</span><span class="mkt-role">marketing ↗</span></span>
+        </a>
+      </div>
       </div>
     </section>
 
@@ -839,7 +890,7 @@
           <div class="terminal-body">
             <div class="term-row"><span class="term-key">status</span><span class="term-val accent">event coordinator, nyu pmc</span></div>
             <div class="term-row"><span class="term-key">also</span><span class="term-val">gtm intern @ ami, insight analyst @ stern bac, campus ambassador @ xing fu tang</span></div>
-            <div class="term-row"><span class="term-key">focus</span><span class="term-val">exploring product management</span></div>
+            <div class="term-row"><span class="term-key">focus</span><span class="term-val">exploring product management + marketing</span></div>
             <div class="term-row"><span class="term-key">based_in</span><span class="term-val">new york, ny</span></div>
             <div class="term-row"><span class="term-key">origin</span><span class="term-val">north carolina / fuzhou</span></div>
             <div class="term-row"><span class="term-key">languages</span><span class="term-val">english, mandarin</span></div>
